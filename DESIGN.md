@@ -16,4 +16,4 @@ The look of donsystems.de: an annotated workbench on warm paper. This file wins 
 - **Phone:** a mockup is recomposed, its text stays at 13px or more.
 - **Privacy line:** structure and principles are public. Family, health, money, employer, paths, private skill names and security details stay out.
 - **Numbers:** only inside a dated post.
-- **Legal:** `src/data/legal.mjs` must be complete, otherwise the production build stops.
+- **Legal:** the owner chose to go live without an Impressum. The contact page carries the email only.
