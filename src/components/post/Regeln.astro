@@ -1,0 +1,15 @@
+---
+import Window from "../Window.astro";
+---
+<div class="wrap"><Window title="mails.md" logo="obsidian" dark><div class="doc">
+  <p class="h">So schreibe ich Mails</p>
+  <p class="s">Ton</p><ul><li>Du statt Sie</li><li>Kurze Sätze</li></ul>
+  <p class="s">Aufbau</p><ul><li>Erst das Ergebnis</li><li>Dann der nächste Schritt</li><li>Am Ende eine klare Frage</li></ul>
+  <p class="s">Nie</p><ul class="no"><li>„Für Rückfragen stehe ich jederzeit zur Verfügung“</li></ul>
+</div></Window></div>
+<style>
+  .wrap { margin: 32px 0 40px; } .doc { background: var(--night-1); padding: 26px 32px 30px; font: 400 16px/1.6 var(--ui); }
+  .doc p, .doc ul { margin: 0 !important; font-family: var(--ui) !important; } .h { font-weight: 700; font-size: 26px; color: var(--g-yellow) !important; }
+  .s { font-weight: 700; font-size: 18px; color: #7fb0d8 !important; padding-top: 16px; }
+  ul { list-style: none !important; padding: 0 !important; } li { margin: 0 !important; padding: 3px 0 3px 20px !important; position: relative; } li::before { content: ""; position: absolute; left: 3px; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: var(--night-dim); } .no li { color: var(--g-red); } .no li::before { background: var(--g-red); }
+</style>

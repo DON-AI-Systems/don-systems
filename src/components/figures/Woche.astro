@@ -1,0 +1,42 @@
+---
+import Figure from "../Figure.astro";
+import Shot from "../Shot.astro";
+import Icon from "../Icon.astro";
+import Logo from "../Logo.astro";
+import board from "../../assets/shots/board.png";
+import schmal from "../../assets/shots/board-schmal.png";
+---
+<Figure n={10} caption="Screenshot vom Planungsboard. Vorschlag und Handy sind Mockups.">
+  <div class="scene">
+    <Shot src={board} narrow={schmal} alt="Planungsboard mit zwei Wochen. Farbige Karten für Projekte, AI, Zuhause, Anlässe und Sport." />
+    <div class="tip">
+      <p class="who"><Logo name="claude" size={20} /> Vorschlag</p>
+      <p>Der Entwurf soll am Freitag raus. Donnerstagvormittag ist noch frei.</p>
+      <p><b>Zeit zum Schreiben eintragen?</b></p>
+    </div>
+    <div class="phone" role="img" aria-label="Handy mit zwei Kalender-Erinnerungen: Fußball um 19 Uhr und die Frist für den Stromvertrag in fünf Tagen.">
+      <div class="screen">
+        <p class="date">Do., 19. Nov.</p><p class="clock">18:15</p>
+        <div class="push"><Logo name="google-calendar" size={26} /><p><b>Fußball</b>19:00, Halle</p></div>
+        <div class="push"><Logo name="google-calendar" size={26} /><p><b>Frist: Stromvertrag</b>in 5 Tagen</p></div>
+        <span class="lock"><Icon name="lock-closed" size={18} /></span>
+      </div>
+    </div>
+  </div>
+</Figure>
+<style>
+  .scene { position: relative; padding-bottom: 210px; }
+  .tip { position: absolute; left: 6%; bottom: 40px; width: 330px; background: var(--sheet); border: 1.5px solid var(--mark); border-radius: 10px; padding: 18px 20px; font: 400 15px/1.5 var(--ui); box-shadow: var(--shadow); }
+  .tip b { color: var(--ink); font-weight: 600; }
+  .tip p + p { margin-top: 8px; }
+  .who { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .phone { position: absolute; right: 5%; bottom: 0; width: 236px; height: 440px; background: var(--ink); border-radius: 36px; padding: 9px; box-shadow: 0 30px 60px -24px rgb(40 25 10 / .6), 0 0 0 1px #55493d; }
+  .screen { height: 100%; border-radius: 28px; background: linear-gradient(170deg, #6d5a49, #3a2f27 70%); padding: 44px 12px 16px; color: #fff; text-align: center; font: 400 13px/1.35 var(--ui); position: relative; }
+  .screen::before { content: ""; position: absolute; top: 13px; left: 50%; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: var(--ink); }
+  .clock { font-size: 54px; line-height: 1.1; font-weight: 300; margin-bottom: 30px; }
+  .push { display: flex; gap: 10px; align-items: center; text-align: left; background: rgb(255 253 249 / .94); color: var(--text); border-radius: 16px; padding: 12px; margin-bottom: 8px; }
+  .push b { display: block; font-weight: 600; color: var(--ink); }
+  .lock { position: absolute; bottom: 14px; left: 0; right: 0; }
+  @media (max-width: 1020px) { .scene { padding-bottom: 300px; } .tip { width: 290px; left: 0; bottom: 70px; } }
+  @media (max-width: 620px) { .scene { padding: 0; } .tip { position: relative; inset: auto; width: auto; margin: 14px 0 0 20px; } .phone { position: relative; right: auto; margin: 28px auto 0; } }
+</style>

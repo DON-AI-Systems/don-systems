@@ -1,0 +1,33 @@
+---
+import Figure from "../Figure.astro";
+import Icon from "../Icon.astro";
+import Logo from "../Logo.astro";
+---
+<Figure n={9} caption="Zum Ausprobieren. Du entscheidest.">
+  <fieldset>
+    <legend class="sr">Soll die Nachricht raus?</legend>
+    <input class="sr" type="radio" name="ok" id="ok-ja" /><input class="sr" type="radio" name="ok" id="ok-nein" />
+    <p class="via"><Logo name="gmail" size={22} /> Entwurf in Gmail</p>
+    <p class="q">Soll das raus?</p>
+    <dl><dt>An</dt><dd>Jana, Schreinerei</dd><dt>Betreff</dt><dd>Unser Gespräch am Dienstag</dd></dl>
+    <div class="btns"><label class="yes" for="ok-ja"><Icon name="send" size={18} /> Senden</label><label class="no" for="ok-nein">Nicht senden</label></div>
+    <p class="st wait"><Icon name="hourglass" size={18} /> Wartet auf dein Okay.</p>
+    <p class="st sent"><Icon name="checkmark-circle" size={18} /> Gesendet um 14:32 Uhr.</p>
+    <p class="st kept">Nichts verschickt. Der Entwurf bleibt liegen.</p>
+  </fieldset>
+</Figure>
+<style>
+  fieldset { min-width: 0; background: var(--night-1); color: var(--night-text); border: 1px solid var(--night-2); border-radius: 14px; box-shadow: var(--shadow); padding: 28px 28px 22px; font: 400 15px/1.5 var(--ui); position: relative; }
+  .via { display: flex; align-items: center; gap: 9px; color: var(--night-dim); font-size: 14px; margin-bottom: 14px; }
+  .q { font: 700 26px/1.2 var(--ui); color: var(--g-yellow); margin-bottom: 16px; }
+  dl { display: grid; grid-template-columns: 62px 1fr; gap: 4px 10px; }
+  dt { color: var(--night-dim); } dd { color: #fff; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 16px; }
+  label { padding: 10px 18px; border-radius: 8px; border: 1px solid var(--night-dim); cursor: pointer; font-weight: 600; color: #fff; }
+  .yes { background: var(--mark); border-color: var(--mark); color: #1f1b18; }
+  label:hover { text-decoration: underline; }
+  #ok-ja:focus-visible ~ .btns .yes, #ok-nein:focus-visible ~ .btns .no { outline: 2px solid var(--mark); outline-offset: 3px; }
+  .st { font-size: 14px; color: var(--night-dim); }
+  .sent, .kept, input:checked ~ .wait { display: none; }
+  #ok-ja:checked ~ .sent, #ok-nein:checked ~ .kept { display: block; color: #fff; }
+</style>

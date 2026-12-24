@@ -1,0 +1,12 @@
+---
+interface Props { n: number; caption: string; class?: string }
+const { n, caption, class: extra } = Astro.props;
+---
+<figure class={extra}>
+  <slot />
+  <figcaption><span class="caps">Abb. {n}</span> {caption}</figcaption>
+</figure>
+<style>
+  figcaption { margin-top: 20px; font: italic 400 16px/1.5 var(--display); color: var(--muted); }
+  figcaption .caps { font-style: normal; margin-right: 8px; }
+</style>

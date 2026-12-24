@@ -1,0 +1,28 @@
+---
+import Logo from "../Logo.astro";
+import Icon from "../Icon.astro";
+const rows = [
+  { q: "Anfragen bleiben zu lange liegen.", a: "Der Entwurf wartet schon, wenn du das Postfach öffnest. Du liest drüber und schickst ab.", l: ["gmail", "google-calendar"] },
+  { q: "Wo war das nochmal?", a: "Belege und Verträge bekommen klare Namen. Eine kurze Frage reicht und du hast die Datei.", l: ["google-drive", "obsidian"] },
+  { q: "AI-Texte klingen nie nach uns.", a: "Wir sammeln gute Beispiele von dir. Daraus werden Regeln für deinen Ton.", l: ["claude"] },
+];
+---
+<ul class="rows">
+  {rows.map((r) => <li><p class="q">„{r.q}“</p><div class="a"><p>{r.a}</p><span>{r.l.map((x) => <Logo name={x} size={26} />)}</span></div></li>)}
+</ul>
+<div class="cta">
+  <p><b>Was kostet dich jede Woche Zeit?</b> Schreib mir zwei Sätze dazu. Ich sage dir ehrlich, ob AI dabei hilft.</p>
+  <a href="mailto:info@donsystems.de?subject=Das%20kostet%20mich%20Zeit"><Icon name="mail" size={22} /> Schreib mir</a>
+</div>
+<style>
+  li { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
+  li:first-child { border-top: 2px solid var(--ink); }
+  .q { width: fit-content; background: var(--night); color: #fff; font: 500 18px/1.4 var(--ui); padding: 15px 20px; border-radius: 18px 18px 18px 4px; }
+  .a { position: relative; padding-left: 74px; font-size: 19px; line-height: 1.5; color: var(--ink); }
+  .a::before { content: ""; position: absolute; left: 14px; top: 13px; width: 42px; height: 2px; background: var(--mark); }
+  .a span { display: flex; gap: 12px; margin-top: 12px; }
+  .cta { margin-top: 14px; background: var(--night); color: var(--night-text); border-radius: 12px; padding: 30px 34px; display: flex; gap: 32px; align-items: center; justify-content: space-between; box-shadow: var(--shadow); font: 400 17px/1.55 var(--ui); }
+  .cta b { display: block; font: 700 27px/1.2 var(--display); color: #fff; margin-bottom: 6px; }
+  .cta a { flex: none; display: flex; align-items: center; gap: 10px; background: var(--mark); color: #1f1b18; font: 600 17px/1 var(--ui); padding: 16px 22px; border-radius: 9px; text-decoration: none; } .cta a:hover { background: #ff9838; }
+  @media (max-width: 860px) { li { grid-template-columns: 1fr; gap: 16px; } .a { padding-left: 34px; font-size: 18px; } .a::before { left: 0; width: 22px; } .cta { flex-direction: column; align-items: flex-start; padding: 24px 22px; gap: 20px; } }
+</style>

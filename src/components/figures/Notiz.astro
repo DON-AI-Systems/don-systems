@@ -1,0 +1,9 @@
+---
+import Figure from "../Figure.astro";
+import Shot from "../Shot.astro";
+import wide from "../../assets/shots/notiz.png";
+import narrow from "../../assets/shots/notiz-schmal.png";
+---
+<Figure n={4} caption="Screenshot aus Obsidian. Jedes orange Wort führt zur nächsten Notiz.">
+  <Shot src={wide} narrow={narrow} alt="Obsidian mit der Beispielnotiz Context Engineering, links der Ordnerbaum, rechts die verlinkten Erwähnungen." />
+</Figure>

@@ -1,0 +1,92 @@
+---
+import Figure from "../Figure.astro";
+import Window from "../Window.astro";
+import Icon from "../Icon.astro";
+const skills = [
+  { id: "protokoll", icon: "mic", say: "Mach aus dem Gespräch ein Protokoll.", save: "Alle wissen danach, wer was macht." },
+  { id: "recherche", icon: "search", say: "Lohnt sich für uns ein Newsletter?", save: "Eine klare Antwort statt zwanzig offener Tabs." },
+  { id: "kaufberatung", icon: "cart", say: "Welchen Monitor soll ich kaufen?", save: "Eine Empfehlung statt drei Abenden mit Testberichten." },
+  { id: "wochenblick", icon: "calendar-week-numbers", say: "Was steht nächste Woche an?", save: "Der volle Tag fällt schon am Sonntag auf." },
+] as const;
+const buy = [["Modell A", 92, "329 €"], ["Modell B", 81, "279 €"], ["Modell C", 64, "249 €"]] as const;
+const week = [["Mo", ["b:Angebot"]], ["Di", ["g:Training", "y:Recherche"]], ["Mi", ["b:Workshop", "b:Termin", "r:Frist Angebot", "y:Bericht"]], ["Do", ["g:Fußball"]], ["Fr", ["b:Rechnungen"]]] as const;
+---
+<Figure n={5} caption="Vier Skills zum Anklicken. Alle Ergebnisse sind Beispiele.">
+  <Window title="Skills" logo="claude-code" dark>
+    <div class="box">
+      {skills.map((s, i) => <input class="sr" type="radio" name="skill" id={`s-${s.id}`} checked={i === 0} />)}
+      <div class="list" aria-label="Skills">{skills.map((s) => <label for={`s-${s.id}`}><Icon name={s.icon} size={20} />{s.id}</label>)}</div>
+      {skills.map((s) => (
+        <div class="file">
+          <p class="say"><span>&gt;</span> {s.say}</p>
+          <div class="out">
+            {s.id === "protokoll" && <div class="pro">
+              <h3>Gespräch vom 17. November</h3>
+              <p class="lab">Entschieden</p>
+              <p class="tick"><Icon name="checkmark-circle" size={19} /> Anfragen laufen über ein Postfach.</p>
+              <p class="tick"><Icon name="checkmark-circle" size={19} /> Jede Anfrage bekommt am selben Tag eine Antwort.</p>
+              <p class="lab">Aufgaben</p>
+              <ul class="todo"><li><i class="b">J</i> Drei typische Anfragen schicken <small>Mi</small></li><li><i class="y">T</i> Vorschlag schreiben <small>Fr</small></li><li><i class="g">M</i> Postfach einrichten <small>Fr</small></li></ul>
+            </div>}
+            {s.id === "recherche" && <div class="rec">
+              <h3>Ja. Aber klein anfangen.</h3>
+              <p>Einmal im Monat reicht am Anfang <sup>1</sup>. Wichtiger als schöne Vorlagen ist ein festes Thema <sup>2</sup>.</p>
+              <p class="warn"><Icon name="warning" size={19} /> <span>Beim besten Versandtag widersprechen sich die Quellen <sup>2, 3</sup>.</span></p>
+              <ul class="src"><li><b>1</b> Studie eines Mailanbieters <em>gelesen</em></li><li><b>2</b> Fachartikel <em>gelesen</em></li><li><b>3</b> Auswertung aus der Branche <em>gelesen</em></li></ul>
+            </div>}
+            {s.id === "kaufberatung" && <div class="buy">
+              <div class="pick"><svg viewBox="0 0 120 92" aria-hidden="true"><rect x="4" y="4" width="112" height="66" rx="6" /><path class="scr" d="M12 60L42 34L62 48L108 14V62H12Z" /><path d="M60 70V86M38 87H82" /></svg><p><small>Empfehlung</small><b>Modell A</b>Scharfes Bild und gut verstellbar.</p></div>
+              <ul>{buy.map(([n, v, p], i) => <li class:list={{ best: i === 0 }}><span>{n}</span><i><u style={`width:${v}%`}></u></i><span>{v}</span><span>{p}</span></li>)}</ul>
+              <p class="warn"><Icon name="warning" size={19} /> Dagegen spricht: Lautsprecher fehlen.</p>
+            </div>}
+            {s.id === "wochenblick" && <div class="wk">
+              <div class="days">{week.map(([d, c]) => <div class:list={{ full: c.length > 3 }}><b>{d}</b>{c.map((x) => <span class={x[0]}>{x.slice(2)}</span>)}</div>)}</div>
+              <p class="warn"><Icon name="warning" size={19} /> Mittwoch ist zu voll. Den Bericht auf Montag legen?</p>
+            </div>}
+          </div>
+          <p class="save"><Icon name="lightbulb" size={20} /> {s.save}</p>
+        </div>
+      ))}
+    </div>
+  </Window>
+</Figure>
+<style>
+  .box { display: grid; grid-template-columns: 200px minmax(0, 1fr); position: relative; font-family: var(--ui); font-weight: 400; }
+  .list { border-right: 1px solid var(--night-2); padding: 18px 12px; }
+  label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 7px; cursor: pointer; color: var(--night-dim); font-size: 15px; }
+  label:hover { color: #fff; }
+  .file { display: none; background: var(--night-1); grid-column: 2; }
+  input:nth-of-type(1):checked ~ .file:nth-of-type(2), input:nth-of-type(2):checked ~ .file:nth-of-type(3),
+  input:nth-of-type(3):checked ~ .file:nth-of-type(4), input:nth-of-type(4):checked ~ .file:nth-of-type(5) { display: flex; flex-direction: column; }
+  input:nth-of-type(1):checked ~ .list label:nth-child(1), input:nth-of-type(2):checked ~ .list label:nth-child(2),
+  input:nth-of-type(3):checked ~ .list label:nth-child(3), input:nth-of-type(4):checked ~ .list label:nth-child(4) { background: var(--night-2); color: var(--g-yellow); }
+  input:focus-visible ~ .list { outline: 2px solid var(--mark); outline-offset: -3px; }
+  .say { font: 300 16px/1.5 var(--mono); color: #fff; background: #32302f; padding: 14px 26px; } .say span { color: var(--g-orange); margin-right: 4px; }
+  .out { padding: 28px 30px 24px; min-height: 330px; flex: 1; font-size: 15px; line-height: 1.6; }
+  .out h3 { font: 700 25px/1.2 var(--ui); letter-spacing: -.01em; color: var(--g-yellow); margin-bottom: 14px; }
+  .lab { color: #7fb0d8; font-weight: 700; font-size: 17px; margin: 16px 0 8px; }
+  .tick { display: flex; gap: 10px; align-items: center; padding: 3px 0; } .tick :global(.icon) { color: var(--g-green); }
+  .todo li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--night-2); } .todo li:first-child { border: 0; }
+  .todo small { margin-left: auto; font-size: 13px; color: var(--night-dim); }
+  .todo i { width: 27px; height: 27px; border-radius: 50%; display: grid; place-items: center; font: 700 13px/1 var(--ui); color: var(--night); flex: none; } i.b { background: var(--g-blue); } i.y { background: var(--g-yellow); } i.g { background: var(--g-green); }
+  sup { white-space: nowrap; color: var(--g-orange); font-size: 12px; font-weight: 600; line-height: 0; }
+  .warn { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0; padding: 12px 14px; border: 1px solid #6b5428; border-radius: 8px; color: #fff; } .warn :global(.icon) { color: var(--g-yellow); margin-top: 3px; }
+  .src li { display: flex; gap: 12px; padding: 7px 0; border-top: 1px solid var(--night-2); } .src b { color: var(--g-orange); } .src em { margin-left: auto; font-style: normal; font-size: 13px; color: var(--g-green); }
+  .pick { display: flex; gap: 24px; align-items: center; margin-bottom: 20px; } .pick svg { width: 128px; flex: none; fill: none; stroke: var(--night-text); stroke-width: 3; stroke-linecap: round; } .pick .scr { fill: #5a4a2a; stroke: var(--g-yellow); stroke-width: 2; stroke-linejoin: round; }
+  .pick b { display: block; font-size: 25px; line-height: 1.25; color: var(--g-yellow); } .pick small { font-size: 13px; color: var(--night-dim); }
+  .buy li { display: grid; grid-template-columns: 78px 1fr 28px 56px; gap: 12px; align-items: center; padding: 6px 0; color: var(--night-dim); } .buy li.best { color: #fff; } .buy li span:last-child { text-align: right; }
+  .buy i { height: 10px; border-radius: 5px; background: var(--night-2); overflow: hidden; } .buy u { display: block; height: 100%; background: var(--night-dim); border-radius: 5px; } .buy .best u { background: var(--g-orange); }
+  .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .days div { background: var(--night); border: 1px solid var(--night-2); border-radius: 8px; padding: 10px 8px; min-height: 196px; } .days .full { border-color: var(--g-red); }
+  .days b { display: block; margin: 0 0 8px 3px; color: var(--night-dim); font-weight: 600; } .full b { color: var(--g-red); }
+  .days span { display: block; border-radius: 6px; padding: 5px 7px; margin-bottom: 6px; font-size: 13px; line-height: 1.3; color: #fff; overflow-wrap: anywhere; hyphens: auto; } span.b { background: #40566f; } span.g { background: #46613f; } span.y { background: #6b5a33; } span.r { background: #7a3b32; }
+  .save { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--night-2); padding: 14px 30px; color: var(--g-yellow); font-size: 15px; }
+  @media (max-width: 1100px) { .box { grid-template-columns: 172px minmax(0, 1fr); } .list { padding: 14px 8px; } .out { padding: 24px 22px; } .save, .say { padding-left: 22px; padding-right: 22px; } }
+  @media (max-width: 760px) {
+    .box { grid-template-columns: minmax(0, 1fr); } .file { grid-column: 1; }
+    .list { border-right: 0; border-bottom: 1px solid var(--night-2); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px; } label { padding: 9px 7px; font-size: 14px; gap: 7px; }
+    .out { padding: 20px 16px; min-height: 0; } .say, .save { padding-left: 16px; padding-right: 16px; } .say { font-size: 15px; }
+    .days { grid-template-columns: 1fr; } .days div { min-height: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .days b { width: 26px; margin: 0; } .days span { margin: 0; }
+    .pick { gap: 16px; } .pick svg { width: 92px; } .buy li { grid-template-columns: 70px 1fr 24px 50px; gap: 8px; }
+  }
+</style>

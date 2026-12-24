@@ -1,0 +1,37 @@
+---
+import Figure from "../Figure.astro";
+import Window from "../Window.astro";
+import Icon from "../Icon.astro";
+const mess = [["Scan_0031.pdf", "§"], ["IMG_4417.jpg", "foto"], ["Dokument (3).pdf", "€"], ["Fwd: Rechnung", "€"]] as const;
+const tree = [["Verträge", "2026-11-02 Stromvertrag.pdf", "Frist im Kalender"], ["Belege", "2026-10-28 Monitor.jpg", "Garantie bis 2028"], ["Angebote", "2026-11-09 Werkbank.pdf", ""], ["Rechnungen", "2026-11-12 Druckerei.pdf", "Offen bis 26.11."]] as const;
+---
+<Figure n={6} caption="Vier Dateien ohne System. Danach findet jeder alles wieder." class="abl">
+  <div class="scene">
+    <div class="pile" aria-label="Vier unsortierte Dateien">
+      {mess.map(([n, k]) => <div class="paper">{k === "foto" ? <span class="pic"><Icon name="image" size={34} /></span> : <><i class="h"></i><i></i><i></i><i class="s"></i><em>{k}</em></>}<b>{n}</b></div>)}
+    </div>
+    <p class="cmd"><span>&gt;</span> Räum das mal weg.</p>
+    <Window title="Google Drive" logo="google-drive" dark class="drive">
+      <ul>{tree.map(([d, f, x]) => <li><p class="dir"><Icon name="folder" size={20} /> {d}</p><p class="f"><Icon name={f.endsWith("jpg") ? "image" : "document-pdf"} size={19} /><span>{f}</span>{x && <small>{x}</small>}</p></li>)}</ul>
+    </Window>
+  </div>
+</Figure>
+<style>
+  .scene { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); align-items: center; position: relative; }
+  .pile { position: relative; height: 430px; }
+  .paper { position: absolute; width: 152px; height: 188px; background: #fffdf9; border: 1px solid var(--line-2); border-radius: 3px; box-shadow: 0 14px 28px -14px rgb(40 25 10 / .5); padding: 20px 18px; }
+  .paper:nth-child(1) { left: 8px; top: 12px; transform: rotate(-6deg); } .paper:nth-child(2) { left: 172px; top: 0; transform: rotate(4deg); }
+  .paper:nth-child(3) { left: 4px; top: 218px; transform: rotate(3deg); } .paper:nth-child(4) { left: 176px; top: 204px; transform: rotate(-4deg); }
+  .paper i { display: block; height: 5px; border-radius: 3px; background: var(--line); margin-bottom: 10px; } .paper .h { width: 55%; height: 9px; background: var(--line-2); margin-bottom: 18px; } .paper .s { width: 70%; }
+  .paper em { position: absolute; right: 18px; bottom: 50px; font: 700 26px/1 var(--display); color: var(--line-2); }
+  .pic { display: grid; place-items: center; height: 104px; background: var(--shade); color: var(--label); }
+  .paper b { position: absolute; left: 10px; right: 10px; bottom: 12px; font: 400 13px/1.3 var(--mono); color: var(--text); text-align: center; }
+  .cmd { position: absolute; left: calc(40% - 78px); bottom: -14px; z-index: 2; background: var(--ink); color: #fff; font: 300 15px/1.4 var(--mono); padding: 11px 16px; border-radius: 9px; border: 1.5px solid var(--mark); } .cmd span { color: var(--g-orange); }
+  .scene :global(.drive) { font-family: var(--ui); font-weight: 400; }
+  ul { padding: 10px 22px 34px; background: var(--night-1); } li { padding: 12px 0; border-top: 1px solid var(--night-2); } li:first-child { border: 0; }
+  .dir { display: flex; align-items: center; gap: 9px; color: var(--g-yellow); font-weight: 600; font-size: 15px; }
+  .f { display: flex; align-items: center; gap: 9px; margin: 6px 0 0 9px; padding-left: 18px; border-left: 1px solid var(--night-2); color: #fff; font-size: 15px; } .f :global(.icon) { color: var(--night-dim); }
+  .f small { margin-left: auto; font-size: 13px; color: var(--g-green); white-space: nowrap; }
+  @media (max-width: 1180px) { .scene { grid-template-columns: minmax(0, 1fr); } .pile { height: 230px; } .paper { width: 142px; height: 180px; padding: 16px 14px; } .pic { height: 96px; } .paper:nth-child(n) { top: 14px; } .paper:nth-child(1) { left: 1%; } .paper:nth-child(2) { left: 26%; } .paper:nth-child(3) { left: 51%; } .paper:nth-child(4) { left: 75%; } .cmd { position: relative; left: 0; bottom: 0; margin: 6px auto 16px; width: fit-content; } }
+  @media (max-width: 760px) { .pile { height: 380px; max-width: 330px; } .paper:nth-child(1) { left: 4px; } .paper:nth-child(2) { left: 50%; top: 4px; } .paper:nth-child(3) { left: 14px; top: 188px; } .paper:nth-child(4) { left: 52%; top: 180px; } ul { padding: 8px 16px 16px; } .f { flex-wrap: wrap; font-size: 14px; } .f span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .f small { width: 100%; margin-left: 28px; } }
+</style>

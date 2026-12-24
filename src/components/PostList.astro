@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Icon from "./Icon.astro";
+interface Props { posts: CollectionEntry<"blog">[]; heading?: "h2" | "h3" }
+const { posts, heading: Heading = "h2" } = Astro.props;
+const day = (d: Date) => d.toLocaleDateString("de-DE", { year: "numeric", month: "long", day: "numeric" });
+---
+<ul class="posts">
+  {posts.map((p) => (
+    <li><a href={`/blog/${p.id}/`}><span class="pic"><Icon name={p.data.icon as any} size={30} /></span><Heading>{p.data.title}</Heading><time class="caps" datetime={p.data.date.toISOString()}>{day(p.data.date)}</time>{p.data.lede && <p>{p.data.lede}</p>}</a></li>
+  ))}
+</ul>

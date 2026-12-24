@@ -1,0 +1,20 @@
+---
+import Logo from "./Logo.astro";
+interface Props { title: string; logo?: string; dark?: boolean; class?: string }
+const { title, logo, dark = false, class: extra } = Astro.props;
+---
+<div class:list={["win", { dark }, extra]}>
+  <div class="bar"><i></i><i></i><i></i><span>{logo && <Logo name={logo} size={18} />}{title}</span></div>
+  <slot />
+</div>
+<style>
+  .win { background: var(--sheet); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; font: 400 14px/1.6 var(--ui); color: var(--text); }
+  .bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: var(--plate); }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .bar span :global(img) { margin-right: 7px; vertical-align: -4px; }
+  .bar span { margin-left: 8px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dark { background: var(--night); border-color: var(--night); color: var(--night-text); font: 300 14px/1.65 var(--mono); }
+  .dark .bar { background: var(--night); border-color: var(--night-2); }
+  .dark .bar i { background: var(--night-2); }
+  .dark .bar span { color: var(--night-dim); font-family: var(--ui); }
+</style>

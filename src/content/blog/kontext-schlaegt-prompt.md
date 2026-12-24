@@ -3,8 +3,9 @@ title: "Kontext schlägt Prompt an jedem Tag der Woche"
 lede: "Warum Modellwahl überschätzt wird, und was die echte Stellschraube ist."
 date: 2026-04-29
 tags: ["context-engineering", "don", "memory"]
-coverImage: "/blog/kontext-schlaegt-prompt.png"
-coverAlt: "Drei Memory-Schichten Session, Project und Vault speisen ein AI-Modell durch ein Gateway, im CyberDON-Stil."
+icon: "brain"
+coverImage: "../../assets/blog/kontext-schlaegt-prompt.png"
+coverAlt: "Vergleich: Ohne Kontext vergisst das Modell alles, mit Kontext speisen acht Quellen ein präzises Ergebnis."
 ---
 
 Die Diskussion in den meisten AI-Threads dreht sich um die falsche Achse. Welches Modell ist besser, Claude oder GPT, welche Version, welche Effort-Stufe. Das ist die Frage von vorgestern. Inzwischen sind die Top-Modelle so nah beieinander, dass die Unterschiede in der Praxis kaum noch durchschlagen.
@@ -23,9 +24,9 @@ Bei DON arbeite ich mit drei Memory-Ebenen, die unterschiedliche Lebensdauern ha
 
 **Session.** Die laufende Konversation. Kurzlebig, hoch dynamisch, nur für die aktuelle Aufgabe gedacht. Hier landet alles, was während eines Builds an Reibung entsteht.
 
-**Project.** CLAUDE.md, Repo-spezifische Konventionen, Skills, die zu diesem Projekt gehören. Persistent über Sessions hinweg, aber projektgebunden. Für DON heißt das: Code-Stil, Git-Konventionen, Vault-Pfade, alles was systemweit gilt.
+**Project.** CLAUDE.md, Repo-spezifische Konventionen, Skills, die zu diesem Projekt gehören. Persistent über Sessions hinweg, aber projektgebunden. Für DON heißt das: Code-Stil, Git-Konventionen, alles was systemweit gilt.
 
-**Vault.** Obsidian. Über alle Projekte hinweg verfügbar. Hier liegen Ziele, Erkenntnisse, Voice-Regeln, Concept-Pages, Personenbeziehungen. Was länger als ein Quartal trägt, gehört hier hin.
+**Vault.** Obsidian. Über alle Projekte hinweg verfügbar. Hier liegen Ziele, Erkenntnisse, Voice-Regeln, Concept-Pages. Was länger als ein Quartal trägt, gehört hier hin.
 
 Wer die Ebenen vermischt, bekommt Rauschen. Persönliche Voice-Regeln in einem Repo zu vergraben heißt, dass sie in keinem anderen Projekt greifen. Projekt-Konventionen in den Vault zu schieben heißt, sie für andere Projekte irrelevant in die Lage zu legen. Saubere Trennung ist die Basis.
 
@@ -46,3 +47,5 @@ Wenn du heute anfangen willst, reichen drei Dateien:
 Mehr brauchst du anfangs nicht. Skills, Hooks, Memory-Layer, MCP-Server, all das kommt später, wenn die Basis steht.
 
 Die Modellwahl wird sich in den nächsten zwei Jahren noch dreimal ändern. Dein Kontext bleibt.
+
+> **Nachtrag, Dezember 2026:** Der Aufbau hat sich seitdem geändert. Den aktuellen Stand zeigt die [Startseite](/).

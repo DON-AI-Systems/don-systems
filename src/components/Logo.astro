@@ -1,0 +1,7 @@
+---
+// Official marks, unchanged. The name is always written next to the logo, so alt stays empty.
+interface Props { name: string; size?: number }
+const { name, size = 24 } = Astro.props;
+---
+<img src={`/logos/${name}.svg`} alt="" width={size} height={size} />
+<style>img { flex: none; object-fit: contain; display: inline-block; vertical-align: middle; }</style>

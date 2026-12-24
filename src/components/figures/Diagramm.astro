@@ -1,0 +1,9 @@
+---
+import Figure from "../Figure.astro";
+import Shot from "../Shot.astro";
+import wide from "../../assets/shots/diagramm.png";
+---
+<Figure n={7} caption="Screenshot aus Obsidian mit Excalidraw. Drei Fragen sparen viel unnötige Arbeit.">
+  <div class="strip"><Shot src={wide} alt="Diagramm in Obsidian: Artikel, Video und fremdes Projekt gehen durch drei Fragen. Heraus kommt ein neuer Skill, nur eine Notiz, oder die Idee wird weggelassen." /></div>
+</Figure>
+<style>@media (max-width: 760px) { .strip { overflow-x: auto; } .strip :global(.shot) { width: 720px; } }</style>

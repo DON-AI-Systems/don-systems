@@ -1,304 +1,155 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const projects = [
-  {
-    title: "DON",
-    subtitle: "Persönliches AI-Betriebssystem",
-    bullets: [
-      "Persistentes Gedächtnis über Sessions hinweg. Das System lernt, was zählt.",
-      "50+ Skills. Recherche, Analyse, Schreiben, Diagramme, Sicherheitsprüfungen, Brainstorming.",
-      "Mehrere Agenten parallel an einer Aufgabe. Nicht ein Chat, ein Team.",
-      "Kennt meinen Schreibstil, meine Denkweise, meinen Kontext."
-    ],
-    tags: ["Claude Code", "TypeScript", "Agent SDK"]
-  },
-  {
-    title: "Second Brain",
-    subtitle: "Obsidian",
-    bullets: [
-      "Alles verlinkt, alles durchsuchbar. Ziele, Ideen, Projekte, Erkenntnisse.",
-      "Neue Inhalte werden automatisch gegen bestehendes Wissen geprüft.",
-      "Was in einer Session passiert, fließt als Nebenprodukt ins System."
-    ],
-    tags: ["Obsidian", "Wissensmanagement"]
-  },
-  {
-    title: "Infrastruktur",
-    subtitle: "Was unter der Haube steckt",
-    bullets: [
-      "<strong>Memory-System:</strong> Zwei Ebenen. Kurzzeit-Feedback pro Session, Langzeit-Erkenntnisse über Monate.",
-      "<strong>Event-Hooks:</strong> Das System reagiert auf Ereignisse. Session endet, Datei ändert sich, Backup wird erstellt.",
-      "<strong>Modulare Architektur:</strong> Jede Fähigkeit ist ein eigenes Paket mit Abläufen, Werkzeugen und Qualitätsprüfungen.",
-      "<strong>Sicherheit:</strong> Erkennung von Datenabfluss, automatische Backups, geschützte Systembereiche.",
-      "<strong>Selbstverbesserung:</strong> Das System analysiert seine eigenen Fähigkeiten und kann sie vereinfachen oder neue erstellen."
-    ],
-    tags: ["Hooks", "Memory", "Sicherheit"]
-  }
-]
+import PostList from "../components/PostList.astro";
+import Icon from "../components/Icon.astro";
+import Hero from "../components/figures/Hero.astro";
+import Werkzeuge from "../components/figures/Werkzeuge.astro";
+import Ablage from "../components/figures/Ablage.astro";
+import Diagramm from "../components/figures/Diagramm.astro";
+import Kontext from "../components/figures/Kontext.astro";
+import Notiz from "../components/figures/Notiz.astro";
+import Skills from "../components/figures/Skills.astro";
+import Regel from "../components/figures/Regel.astro";
+import Freigabe from "../components/figures/Freigabe.astro";
+import Hilfe from "../components/figures/Hilfe.astro";
+import Woche from "../components/figures/Woche.astro";
+import { latestPosts } from "../data/posts";
+const posts = (await latestPosts()).slice(0, 3);
+const toc = [["werkzeuge", "Werkzeuge", "plug-connected"], ["kontext", "Kontext", "brain"], ["wissen", "Wissen", "library"], ["skills", "Skills", "clipboard-text-ltr"], ["bilder", "Bilder", "flowchart"], ["kontrolle", "Kontrolle", "shield-checkmark"], ["woche", "Woche", "calendar-week-numbers"], ["fuer-dich", "Für dich", "chat"], ["blog", "Blog", "edit"]] as const;
 ---
-
-<BaseLayout title="DON AI Systems">
-  <div class="container">
-    <aside class="sidebar">
-      <div class="bio">
-        <img src="/don-logo.png" alt="DON" class="logo" />
-        <h1>DON AI Systems</h1>
-        <p class="tagline">Persönliche AI Infrastruktur</p>
-
-        <div class="about">
-          <p>Die meisten nutzen AI-Tools im Chatfenster und wundern sich, dass sie generische Antworten bekommen.</p>
-          <p>Ich baue Infrastruktur drumrum: Kontext sammeln, Systeme aufsetzen, Skills, Memory, automatische Verbesserungen. Modelle werden irgendwann alle gut genug sein. Der eigene Kontext, die eigene Infrastruktur. Das ist der Hebel, den man selbst in der Hand hat.</p>
-          <p>Ein System, das dich kennt und mitdenkt. Das ist DON.</p>
-        </div>
-
-        <div class="details">
-          <div class="detail-item">
-            <span class="label">Stack</span>
-            <span>Claude Code, Obsidian, TypeScript</span>
-          </div>
-          <div class="detail-item">
-            <span class="label">Fokus</span>
-            <span>AI Infrastructure, Knowledge Systems</span>
-          </div>
-        </div>
-
-        <div class="links">
-          <a href="mailto:info@donsystems.de">info@donsystems.de</a>
-        </div>
+<BaseLayout title="DON AI Systems: ein System, das mitdenkt">
+  <div class="split">
+    <aside>
+      <div class="id">
+        <img src="/don-logo.svg" alt="" width="76" height="76" />
+        <p class="name">DON AI Systems</p>
+        <p class="intro">AI kann viel. Ohne deinen Kontext rät sie nur. Ich baue Systeme, die ihn mitbringen.</p>
+        <nav aria-label="Auf dieser Seite">{toc.map(([id, t, i]) => <a href={`#${id}`}><Icon name={i} size={20} />{t}</a>)}</nav>
+        <p class="made"><span class="caps">Kontakt</span><a href="mailto:info@donsystems.de">info@donsystems.de</a></p>
       </div>
     </aside>
 
-    <main class="content">
-      <section class="projects">
-        <h2>Bausteine</h2>
-        {projects.map((project) => (
-          <article class="project">
-            <h3>{project.title}</h3>
-            {project.subtitle && <p class="project-subtitle">{project.subtitle}</p>}
-            <ul class="project-bullets">
-              {project.bullets.map((bullet) => (
-                <li set:html={bullet} />
-              ))}
-            </ul>
-            <div class="tags">
-              {project.tags.map((tag) => (
-                <span class="tag">{tag}</span>
-              ))}
-            </div>
-          </article>
-        ))}
+    <div class="work">
+      <section class="hero">
+        <h1>Ein System, das mitdenkt.</h1>
+        <p class="lede">DON kennt meine Notizen und meine Regeln. Es nimmt mir Routine ab und fragt vor jedem Versand. So etwas geht auch für deinen Alltag.</p>
+        <Hero />
       </section>
-    </main>
+
+      <section id="werkzeuge">
+        <h2>Keine neue App</h2>
+        <p class="text">Du arbeitest einfach weiter wie bisher. Das System verbindet die Programme, die schon da sind.</p>
+        <Werkzeuge />
+      </section>
+
+      <section id="kontext" class="big">
+        <h2>Kontext schlägt Prompt</h2>
+        <p class="text">Dieselbe Bitte. Zwei sehr verschiedene Mails. Den Unterschied macht das, was die AI vorher weiß.</p>
+        <Kontext />
+      </section>
+
+      <section id="wissen">
+        <h2>Weniger suchen</h2>
+        <p class="text">Notizen helfen nur, wenn man sie wiederfindet. DON schaut zuerst dort nach und antwortet mit dem, was schon da ist.</p>
+        <Notiz />
+      </section>
+
+      <section id="skills">
+        <h2>Einmal erklären reicht</h2>
+        <p class="text">Vieles läuft jede Woche gleich ab. Das wird einmal sauber aufgeschrieben. Danach reicht ein Satz und das Ergebnis steht da.</p>
+        <Skills />
+        <div class="bare"><Ablage /></div>
+      </section>
+
+      <section id="bilder">
+        <h2>Lieber ein Bild als drei Absätze</h2>
+        <p class="text">Manche Abläufe versteht man erst als Zeichnung. DON malt den ersten Entwurf. Ändern kannst du ihn mit der Maus.</p>
+        <Diagramm />
+      </section>
+
+      <section id="kontrolle">
+        <h2>Du hast das letzte Wort</h2>
+        <p class="text">Eine Korrektur sagst du einmal. Danach steht sie in den Regeln. Und ohne dein Okay geht keine Mail raus.</p>
+        <div class="two"><Regel /><Freigabe /></div>
+      </section>
+
+      <section id="woche">
+        <h2>Früh sehen, wo es eng wird</h2>
+        <p class="text">Aufgaben und Termine liegen auf einem Board. Fristen melden sich rechtzeitig. Für volle Tage kommt ein Vorschlag.</p>
+        <Woche />
+      </section>
+
+      <section id="fuer-dich">
+        <h2>Kommt dir das bekannt vor?</h2>
+        <p class="text">Du brauchst dafür kein zweites DON. Meist reicht eine Aufgabe, die jede Woche nervt.</p>
+        <Hilfe />
+      </section>
+
+      <section id="blog">
+        <h2>Blog</h2>
+        <PostList posts={posts} heading="h3" />
+      </section>
+    </div>
   </div>
-
-  <style>
-    .container {
-      display: flex;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
-
-    .sidebar {
-      position: sticky;
-      top: 0;
-      width: 400px;
-      min-width: 400px;
-      height: 100vh;
-      padding: 4rem 3rem 4rem 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .bio {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .logo {
-      width: 72px;
-      height: 72px;
-      object-fit: contain;
-    }
-
-    h1 {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: 2.8rem;
-      line-height: 1.1;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-
-    .tagline {
-      font-family: var(--font-body-alt);
-      font-size: 1.05rem;
-      color: var(--text-light);
-      font-weight: 400;
-    }
-
-    .about p {
-      font-size: 0.95rem;
-      color: var(--text);
-      margin-bottom: 0.8rem;
-      line-height: 1.7;
-    }
-
-    .about p:last-child {
-      margin-bottom: 0;
-    }
-
-    .details {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      padding-top: 0.5rem;
-    }
-
-    .detail-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-      font-family: var(--font-ui);
-      font-size: 0.85rem;
-    }
-
-    .label {
-      font-family: var(--font-caps);
-      font-weight: 600;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-    }
-
-    .links {
-      display: flex;
-      gap: 1.5rem;
-      padding-top: 0.5rem;
-    }
-
-    .links a {
-      font-family: var(--font-ui);
-      font-size: 0.85rem;
-      color: var(--text);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2px;
-      transition: border-color 0.2s;
-    }
-
-    .links a:hover {
-      border-color: var(--text);
-    }
-
-    .content {
-      flex: 1;
-      padding: 4rem 0 4rem 3rem;
-      border-left: 1px solid var(--border);
-    }
-
-    h2 {
-      font-family: var(--font-headline);
-      font-weight: 400;
-      font-style: italic;
-      font-size: 1.8rem;
-      line-height: 1.2;
-      color: var(--text);
-      letter-spacing: -0.01em;
-      margin-bottom: 2.5rem;
-    }
-
-    .projects {
-      margin-bottom: 4rem;
-    }
-
-    .project {
-      margin-bottom: 2.5rem;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .project:last-child {
-      border-bottom: none;
-    }
-
-    .project h3 {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: 1.3rem;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-
-    .project-subtitle {
-      font-family: var(--font-caps);
-      font-weight: 600;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 0.6rem;
-    }
-
-    .project-bullets {
-      font-size: 0.92rem;
-      color: var(--text);
-      line-height: 1.7;
-      margin-bottom: 0.8rem;
-      padding-left: 1.2rem;
-    }
-
-    .project-bullets li {
-      margin-bottom: 0.2rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .tag {
-      font-family: var(--font-ui);
-      font-size: 0.72rem;
-      color: var(--text-light);
-      background: var(--tag-bg);
-      padding: 0.2rem 0.6rem;
-      border-radius: 3px;
-    }
-
-    @media (max-width: 768px) {
-      .container {
-        flex-direction: column;
-        padding: 0 1.5rem;
-      }
-
-      .sidebar {
-        position: relative;
-        width: 100%;
-        min-width: unset;
-        height: auto;
-        padding: 3rem 0 2rem;
-      }
-
-      .content {
-        padding: 2rem 0 3rem;
-        border-left: none;
-        border-top: 1px solid var(--border);
-      }
-
-      .logo {
-        width: 48px;
-        height: 48px;
-      }
-
-      h1 {
-        font-size: 2.2rem;
-      }
-    }
-  </style>
 </BaseLayout>
+
+<script>
+  // The signpost follows the section that holds the upper third of the window.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".id nav a")];
+  const sections = links.map((a) => document.querySelector<HTMLElement>(a.hash)!);
+  const mark = () => {
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const now = atEnd ? sections.length - 1 : sections.findLastIndex((s) => s.getBoundingClientRect().top < innerHeight / 3);
+    links.forEach((a, i) => (i === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+  };
+  addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+  mark();
+</script>
+
+<style>
+  .split { max-width: 1360px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 290px minmax(0, 1fr); }
+  aside { border-right: 1px solid var(--line); padding-right: 36px; }
+  .id { position: sticky; top: 0; padding: 40px 0 24px; max-height: 100vh; overflow-y: auto; scrollbar-width: none; }
+  .id img { display: block; margin: 0 0 18px -7px; }
+  .name { font: 700 38px/1.05 var(--display); letter-spacing: -.02em; color: var(--ink); margin-bottom: 20px; }
+  .intro { font-size: 16px; line-height: 1.6; margin-bottom: 26px; }
+  .id nav { border-top: 1px solid var(--line); margin-bottom: 24px; }
+  .id nav a { display: flex; align-items: center; gap: 11px; padding: 6px 0; border-bottom: 1px solid var(--line); font: 400 18px/1.4 var(--display); color: var(--muted); text-decoration: none; position: relative; transition: padding .2s, color .2s; }
+  .id nav a:hover { color: var(--ink); }
+  .id nav a[aria-current] { color: var(--ink); padding-left: 30px; }
+  .id nav a[aria-current]::before { content: ""; position: absolute; left: 0; top: 50%; width: 20px; height: 2px; background: var(--mark); }
+  .made { font: 400 14px/1.5 var(--ui); margin-bottom: 12px; }
+  .made .caps { display: block; }
+  .made a { color: inherit; }
+
+  .work { padding: 52px 0 120px 60px; min-width: 0; }
+  section { padding-top: 120px; }
+  .hero { padding-top: 0; }
+  .big { padding-top: 150px; }
+  h1 { font-size: clamp(46px, 7vw, 88px); line-height: .98; letter-spacing: -.03em; }
+  h2 { font-size: clamp(34px, 4.2vw, 50px); margin-bottom: 18px; }
+  .big h2 { font-size: clamp(40px, 5.6vw, 70px); }
+  .lede { font-size: 21px; line-height: 1.55; max-width: 530px; margin: 24px 0 48px; }
+  .text { text-wrap: pretty; font-size: 20px; line-height: 1.6; max-width: 620px; margin-bottom: 40px; }
+  .bare { margin-top: 72px; }
+  .two { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; }
+  #blog h2 { margin-bottom: 30px; }
+
+  @media (max-width: 1180px) { .two { grid-template-columns: 1fr; } .two :global(figure:last-child) { max-width: 420px; } }
+  @media (max-width: 960px) {
+    .split { grid-template-columns: 1fr; }
+    aside { border: 0; padding: 0; }
+    .id { position: static; padding: 28px 0 0; max-height: none; display: flex; align-items: center; gap: 12px; }
+    .id img { width: 48px; height: 48px; margin: 0; }
+    .name { font-size: 24px; margin: 0; }
+    .intro, .id nav, .made { display: none; }
+    .work { padding: 40px 0 80px; }
+    section, .big { padding-top: 88px; }
+    .hero { padding-top: 0; }
+  }
+  @media (max-width: 760px) {
+    .split { padding: 0 20px; }
+    .lede, .text { font-size: 18px; margin-bottom: 32px; }
+  }
+</style>

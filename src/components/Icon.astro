@@ -1,0 +1,8 @@
+---
+// Fluent UI System Icons, MIT. Only the icons in use are stored in icons.json.
+import icons from "../data/icons.json";
+interface Props { name: keyof typeof icons; size?: number }
+const { name, size = 20 } = Astro.props;
+---
+<svg class="icon" viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true" set:html={icons[name]} />
+<style>.icon { flex: none; display: inline-block; vertical-align: -.22em; }</style>

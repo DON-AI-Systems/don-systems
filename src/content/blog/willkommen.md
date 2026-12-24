@@ -3,6 +3,7 @@ title: "Willkommen auf donsystems.de"
 lede: "Erster Eintrag. Was hier in den nächsten Monaten landen wird."
 date: 2026-04-26
 tags: ["meta", "don"]
+icon: "chat"
 ---
 
 Ich baue Systeme, mit denen man AI vom Spielzeug zum Betriebssystem machen kann. DON ist mein erstes davon. Dieser Blog ist die Werkstatt dahinter.
@@ -19,3 +20,5 @@ Vier Themen-Cluster, die mich beschäftigen und über die ich in den nächsten M
 - **Workflow-Notes:** Konkrete Setups, die im Alltag tragen. Keine Theorie, nur was sich bewährt hat.
 
 Mehr Werkstatt als Showcase.
+
+> **Nachtrag, Dezember 2026:** DON ist inzwischen neu gebaut. Den aktuellen Stand zeigt die [Startseite](/).

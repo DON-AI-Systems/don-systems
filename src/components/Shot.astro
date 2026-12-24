@@ -1,0 +1,19 @@
+---
+// A real screenshot with invented data. A click opens it in full size.
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props { src: ImageMetadata; narrow?: ImageMetadata; alt: string; class?: string; sizes?: string }
+const { src, narrow, alt, class: extra, sizes = "(max-width: 960px) 100vw, 960px" } = Astro.props;
+const full = await getImage({ src, format: "webp", quality: 88 });
+const widths = [640, 960, 1400, 1920].filter((w) => w <= src.width);
+---
+<a class:list={["shot", extra]} href={full.src} target="_blank" rel="noopener" aria-label={`${alt} In voller Größe öffnen.`}>
+  <Image class={narrow ? "wide" : undefined} src={src} alt={alt} widths={widths} sizes={sizes} quality={84} />
+  {narrow && <Image class="narrow" src={narrow} alt={alt} quality={84} />}
+</a>
+<style>
+  .shot { display: block; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); background: var(--sheet); cursor: zoom-in; }
+  .shot :global(img) { display: block; width: 100%; height: auto; }
+  .shot :global(.narrow) { display: none; }
+  @media (max-width: 620px) { .shot :global(.wide) { display: none; } .shot :global(.narrow) { display: block; } }
+</style>

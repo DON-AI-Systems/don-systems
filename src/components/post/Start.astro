@@ -1,0 +1,17 @@
+---
+import Icon from "../Icon.astro";
+const good = [["mail", "Mails nach Terminen"], ["mic", "Protokolle"], ["receipt", "Belege ablegen"], ["calendar", "Wochenplan"]] as const;
+const later = [["money", "Preise festlegen"], ["scales", "Verträge prüfen"]] as const;
+---
+<div class="tasks">
+  <div class="g"><p><Icon name="checkmark-circle" size={22} /> Guter Start</p><ul>{good.map(([i, t]) => <li><Icon name={i} size={28} />{t}</li>)}</ul></div>
+  <div class="l"><p><Icon name="hourglass" size={22} /> Lieber später</p><ul>{later.map(([i, t]) => <li><Icon name={i} size={28} />{t}</li>)}</ul></div>
+</div>
+<style>
+  .tasks { display: grid; grid-template-columns: 2fr 1fr; background: var(--night); border-radius: 12px; overflow: hidden; margin: 32px 0 40px; font: 400 15px/1.35 var(--ui); color: #fff; box-shadow: var(--shadow); }
+  .tasks > div { padding: 22px 24px 26px; } .l { background: var(--night-1); color: var(--night-dim); }
+  p { display: flex; gap: 9px; align-items: center; font: 600 16px/1.3 var(--ui) !important; margin-bottom: 18px !important; color: var(--g-green) !important; } .l p { color: var(--night-dim) !important; }
+  ul { list-style: none !important; padding: 0 !important; margin: 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .l ul { grid-template-columns: 1fr; }
+  li { display: flex; align-items: center; gap: 12px; margin: 0 !important; padding: 13px 14px !important; border: 1px solid var(--night-2); border-radius: 9px; } .g li :global(.icon) { color: var(--g-yellow); }
+  @media (max-width: 620px) { .tasks { grid-template-columns: 1fr; } ul { grid-template-columns: 1fr; } }
+</style>
